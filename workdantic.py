@@ -15,8 +15,10 @@ class Student(BaseModel):
     @field_validator("Age")
     @classmethod
     def ager(cls,value:int)->int:
-        value = value if value<=18 else 18
-        value = value if value>=5 else 5
+        if value>18:
+            value = 18
+        elif value<5:
+            value = 5
         return  value
     
 
